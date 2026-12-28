@@ -1,0 +1,21 @@
+{
+  "name": "icp-canister-labs",
+  "version": "0.1.0",
+  "description": "Small Motoko canisters and reproducible local PocketIC experiments",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "check": "node tools/check.mjs",
+    "test": "npm run check && node --test test/canister.test.mjs",
+    "bench": "node tools/bench.mjs"
+  },
+  "devDependencies": {
+    "@dfinity/pic": "0.25.0",
+    "@icp-sdk/core": "6.1.5",
+    "motoko": "5.12.0"
+  }
+}

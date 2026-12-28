@@ -1,0 +1,30 @@
+name: Canister tests
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'results/**']
+  pull_request:
+    paths-ignore: ['**.md', 'results/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install pinned PocketIC for Linux
+        run: |
+          node node_modules/@dfinity/pic/postinstall.mjs
+          echo '69e324bdb68d32d878b7a9504b1379f08f8d1921272bacb065b0fabb3d0f3792  node_modules/@dfinity/pic/pocket-ic' | sha256sum --check -
+          node_modules/@dfinity/pic/pocket-ic --version
+      - run: npm test
+      - run: npm run bench
